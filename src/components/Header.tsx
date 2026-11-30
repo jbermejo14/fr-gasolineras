@@ -18,9 +18,16 @@ interface HeaderProps {
 
 type HeaderTheme = 'dark' | 'light';
 
-/** Abrevia "19/11/2026 à 11:09" a la hora "11:09" para pantallas estrechas. */
-function headerShortDate(dateTime: string): string {
-  return dateTime.split(DATE_TIME_SEPARATOR)[1] ?? dateTime;
+// Longitud de DD/MM
+const HEADER_SHORT_DAY_LENGTH = 5;
+
+/**
+ * Abrevia "19/11/2026 à 11:09" a día "19/11" y hora "11:09" para pantallas estrechas.
+ * El día es obligatorio: con solo la hora, unos datos de hace días parecen de hoy.
+ */
+function headerShortDate(dateTime: string): { day: string; time: string } {
+  const [date = '', time = ''] = dateTime.split(DATE_TIME_SEPARATOR);
+  return { day: date.slice(0, HEADER_SHORT_DAY_LENGTH), time };
 }
 
 /** Aplica el tema a <html>: atributo para el CSS propio y clase para Tailwind. */
@@ -38,12 +45,16 @@ function headerReadTheme(): HeaderTheme {
 
 function HeaderUpdatedBadge({ updatedAt }: { updatedAt: string }) {
   const dateTime = formatDateTimeParis(updatedAt);
+  const shortDate = headerShortDate(dateTime);
   return (
     <div className="flex items-center gap-2 bg-[var(--bg-card)] border border-[var(--border-color)] px-2.5 sm:px-3 h-10 rounded-full text-xs text-[var(--text-main)] shadow-sm">
       <span className="w-2 h-2 rounded-full bg-[var(--orange-primary)] animate-pulse-glow" />
       <span className="hidden md:inline text-[var(--text-muted)]">Mis à jour le :</span>
       <strong className="font-mono text-[var(--orange-primary)]">
-        <span className="sm:hidden">{headerShortDate(dateTime)}</span>
+        <span className="sm:hidden flex flex-col items-center text-[11px] leading-tight">
+          <span>{shortDate.day}</span>
+          <span>{shortDate.time}</span>
+        </span>
         <span className="hidden sm:inline">{dateTime}</span>
       </strong>
     </div>
