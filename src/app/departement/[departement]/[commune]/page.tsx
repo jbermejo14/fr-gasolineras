@@ -15,6 +15,8 @@ import { StationCard } from '@/components/StationCard';
 import { CommuneHero } from '@/components/CommuneHero';
 import { CommuneTable } from '@/components/CommuneTable';
 import { CommuneNearby } from '@/components/CommuneNearby';
+import { ReseauLiens } from '@/components/ReseauLiens';
+import { departementReseauKey } from '@/lib/reseau';
 
 export const dynamicParams = false;
 
@@ -126,6 +128,8 @@ export default async function CommunePage({ params }: PageProps) {
         </div>
 
         <CommuneNearby city={group.city} nearby={nearby} />
+
+        <ReseauLiens cle={departementReseauKey(departement)} />
 
         <AdSlot />
       </div>

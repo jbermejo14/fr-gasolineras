@@ -14,6 +14,8 @@ import { DepartmentCheapest } from '@/components/DepartmentCheapest';
 import { DepartmentFuelComparison } from '@/components/DepartmentFuelComparison';
 import { DepartmentCommunes } from '@/components/DepartmentCommunes';
 import { DepartmentSiblings } from '@/components/DepartmentSiblings';
+import { ReseauLiens } from '@/components/ReseauLiens';
+import { departementReseauKey } from '@/lib/reseau';
 
 export const dynamicParams = false;
 
@@ -93,6 +95,8 @@ export default async function DepartmentPage({ params }: PageProps) {
         <DepartmentFuelComparison group={group} national={data.nationalStats} />
         <DepartmentCommunes group={group} />
         <DepartmentSiblings regionName={regionName} siblings={siblings} />
+
+        <ReseauLiens cle={departementReseauKey(departement)} />
 
         <AdSlot />
       </div>

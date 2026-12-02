@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import { getAdSenseClient } from '@/lib/adsense';
 import { formatDateTimeParis } from '@/lib/format';
+import { FooterReseau } from '@/components/FooterReseau';
 import { SITE_NAME } from '@/lib/site';
 
 interface FooterProps {
@@ -73,6 +74,7 @@ export function Footer({ updatedAt }: FooterProps) {
           )}
         </div>
       </div>
+      <FooterReseau />
     </footer>
   );
 }
