@@ -157,3 +157,18 @@ export function getDatasetSchema(dataset: {
     dateModified: dataset.lastDate,
   };
 }
+
+/** Estaciones mínimas para que la página de un municipio sea indexable. */
+export const MIN_STATIONS_FOR_INDEXED_COMMUNE = 3;
+
+/** true si un municipio con `stationCount` estaciones debe estar en el índice y en el sitemap. */
+export function isCommuneIndexable(stationCount: number): boolean {
+  return stationCount >= MIN_STATIONS_FOR_INDEXED_COMMUNE;
+}
+
+/** Fragmento `robots` de los metadatos de un municipio: vacío si es indexable, `noindex, follow` si no. */
+export function communeRobotsMetadata(
+  stationCount: number,
+): { robots?: { index: false; follow: true } } {
+  return isCommuneIndexable(stationCount) ? {} : { robots: { index: false, follow: true } };
+}

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getPrixData } from '@/lib/prixSnapshot';
 import { stationPath } from '@/lib/prixCarburants';
 import { absoluteUrl } from '@/lib/site';
+import { isCommuneIndexable } from '@/lib/seo';
 import { getHistoryIndex } from '@/lib/historique';
 import { buildHistoriquePath } from '@/lib/historiquePageMeta';
 
@@ -60,6 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   entries.push(...brandSitemapEntries(Array.from(data.brands.keys()), lastModified));
 
   for (const commune of data.communes.values()) {
+    if (!isCommuneIndexable(commune.stations.length)) continue;
     entries.push({
       url: absoluteUrl(`/departement/${commune.departmentSlug}/${commune.communeSlug}`),
       lastModified,

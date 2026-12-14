@@ -4,7 +4,7 @@ import { getPrixData } from '@/lib/prixSnapshot';
 import { summarizeStations } from '@/lib/prixCarburants';
 import { absoluteUrl } from '@/lib/site';
 import { buildSocialMetadata } from '@/lib/socialMetadata';
-import { getBreadcrumbSchema } from '@/lib/seo';
+import { communeRobotsMetadata, getBreadcrumbSchema } from '@/lib/seo';
 import { nearbyCommunes, sortStationsByPrice, elideA } from '@/lib/stationInsights';
 import { buildCommuneDescription, buildCommuneTitle } from '@/lib/pageTitles';
 import { toLightStation } from '@/lib/stationPayload';
@@ -65,6 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical },
+    ...communeRobotsMetadata(group.stations.length),
     ...buildSocialMetadata({ title, description, path: communePath(departement, commune) }),
   };
 }
