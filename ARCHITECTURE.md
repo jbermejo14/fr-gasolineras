@@ -739,3 +739,32 @@ Regla:
 - La gramática de lugares se mantiene (`elideA`, `departmentOfName`, `regionInName`, « chez »).
 - El sitemap solo incluye páginas indexables: las legales (`/mentions-legales`, `/confidentialite`, `/cookies`) son `noindex` y no aparecen.
 - Los títulos del histórico los acorta `buildHistoriqueSeoMetadata` sobre los metadatos de `historiquePageMeta.ts`, que conserva su título largo.
+
+# Parte I — Índice reducido: municipios con pocas estaciones (2026-12-14)
+
+## I.1 Motivo
+
+4 719 de los 5 592 municipios con estación tienen solo 1 o 2. Su página (`/departement/{departement}/{commune}`) repite la ficha de esa estación con poco más. En un dominio nuevo con decenas de miles de URLs, estas páginas restan calidad al conjunto. Se siguen generando (los usuarios llegan por enlaces internos y el buscador), pero con `noindex, follow` y fuera del sitemap. Las fichas de estación, los departamentos, las marcas y el histórico no cambian.
+
+## I.2 Interfaz (en `src/lib/seo.ts`)
+
+```ts
+/** Estaciones mínimas para que la página de un municipio sea indexable. */
+export const MIN_STATIONS_FOR_INDEXED_COMMUNE = 3;
+
+/** true si un municipio con `stationCount` estaciones debe estar en el índice y en el sitemap. */
+export function isCommuneIndexable(stationCount: number): boolean;
+```
+
+## I.3 Integración
+
+- `generateMetadata` de `src/app/departement/[departement]/[commune]/page.tsx` añade `robots: { index: false, follow: true }` cuando el grupo de la comuna tiene menos de `MIN_STATIONS_FOR_INDEXED_COMMUNE` estaciones. El resto de metadatos no cambia.
+- `src/app/sitemap.ts` omite esas comunas.
+- `generateStaticParams` no cambia: todas las páginas se siguen generando.
+
+## I.4 Criterios de aceptación
+
+- Prueba de `isCommuneIndexable`: 0, 1 y 2 → false; 3 y 50 → true.
+- Prueba de los metadatos de una comuna con 2 estaciones (`robots.index === false`, `robots.follow === true`) y de una con 3 (sin `index: false`).
+- Prueba del sitemap: no contiene una comuna con 2 estaciones y sí una con 3. Si el sitemap no se puede probar sin datos reales, se extrae la selección a una función pura probada aparte.
+- `npm test` pasa entero.
